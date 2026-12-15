@@ -249,7 +249,10 @@ struct PlayerSettingsView: View {
                     groupHeading("Cortinas")
                 }
 
+                // MARK: Safety
+
                 Section {
+                    subgroupLabel("Auto-gap")
                     Toggle("Auto-gap", isOn: $settings.autoGapEnabled)
                     if settings.autoGapEnabled {
                         LabeledContent("Minimum gap") {
@@ -284,16 +287,10 @@ struct PlayerSettingsView: View {
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
-                    Text("Auto-gap pads short transitions. A maximum also shortens detected silence at track boundaries when analysis is ready.")
+                    Text("Analyzes silence at track boundaries and adds padding so the gap between tracks meets the minimum. With a maximum set, also trims silence so the gap doesn't exceed it.")
                         .font(.caption)
                         .foregroundColor(.secondary)
-                } header: {
-                    groupHeading("Silence & Gaps")
-                }
 
-                // MARK: Safety
-
-                Section {
                     subgroupLabel("Mark as Played")
                     LabeledContent("Mark as played") {
                         Picker("", selection: $settings.markAsPlayedAfterCompletion) {
